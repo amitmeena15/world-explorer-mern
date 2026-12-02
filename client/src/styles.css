@@ -8,3 +8,1144 @@
 .state-panel{padding:55px 20px;text-align:center;border:1px dashed var(--line);border-radius:15px;background:var(--surface)}.state-panel h2{font:700 19px Manrope,sans-serif;margin:12px 0 6px}.state-panel p{font-size:13px;color:var(--muted)}.spinner{width:28px;height:28px;margin:0 auto;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.primary-button,.secondary-button{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:9px;cursor:pointer;font:600 12px 'DM Sans',sans-serif}.primary-button{border:0;background:var(--accent2);color:white}.secondary-button{border:1px solid var(--line);background:var(--surface2);color:var(--text)}.footer{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);padding:25px;margin-top:55px}.footer svg{color:var(--accent)}.footer-dot{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:900px){.country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:48px}.hero-stat{min-width:155px}.hero-stat strong{font-size:21px}}
 @media(max-width:620px){.topbar{height:66px;padding:0 16px}.brand{font-size:16px}.main-content{width:calc(100% - 28px)}.hero{align-items:flex-start;flex-direction:column;padding:42px 0 28px;gap:23px}.hero h1{letter-spacing:-1.5px}.hero-stat{width:100%}.toolbar{flex-direction:column;padding:10px}.search-box,.select-box{width:100%}.select-box select{flex:1}.country-grid{grid-template-columns:1fr}.flag-wrap{height:190px}.results-row{align-items:flex-start;gap:10px;flex-direction:column}.live-label{font-size:8px}.footer{margin-top:35px}.favorites-toggle{padding:9px}.favorites-toggle{font-size:0;gap:5px}.favorites-toggle span{font-size:11px}}
+/* =========================================
+   COUNTRY DETAILS PAGE
+========================================= */
+
+.country-details {
+  padding-top: 35px;
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.country-details > .secondary-button {
+  margin-bottom: 30px;
+}
+
+.details-header {
+  margin-bottom: 30px;
+}
+
+.details-header h1 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin: 0 0 10px;
+  color: var(--text);
+}
+
+.details-header p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Country information layout */
+
+.details-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 55px;
+}
+
+.details-flag {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.details-flag img {
+  width: 100%;
+  height: 100%;
+  max-height: 350px;
+  object-fit: contain;
+}
+
+.details-info {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 30px;
+}
+
+.details-info h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 25px;
+}
+
+.details-info p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.details-info p svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.details-info strong {
+  color: var(--text);
+}
+
+.details-info .primary-button {
+  margin-top: 20px;
+  text-decoration: none;
+}
+
+/* =========================================
+   TOURIST PLACES SECTION
+========================================= */
+
+.tourist-section {
+  margin-top: 45px;
+}
+
+.tourist-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.tourist-section-heading > svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.tourist-section-heading h2 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+.tourist-section-heading p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Tourist cards grid */
+
+.tourist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tourist-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tourist-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.tourist-card-content {
+  padding: 22px;
+}
+
+.tourist-number {
+  display: inline-block;
+  background: var(--surface2);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+}
+
+.tourist-card h3 {
+  font-family: Manrope, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.tourist-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.tourist-location svg {
+  flex-shrink: 0;
+}
+
+.tourist-description {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 20px;
+  min-height: 65px;
+}
+
+.tourist-card .secondary-button {
+  width: 100%;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.tourist-card .secondary-button:hover {
+  background: var(--accent2);
+  color: white;
+}
+
+/* =========================================
+   TOURIST PHOTOS - FUTURE SUPPORT
+========================================= */
+
+.tourist-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: var(--surface2);
+}
+
+.tourist-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.tourist-card:hover .tourist-image img {
+  transform: scale(1.06);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .details-content {
+    grid-template-columns: 1fr;
+  }
+
+  .tourist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .details-flag {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 620px) {
+  .country-details {
+    padding-top: 22px;
+  }
+
+  .details-header h1 {
+    font-size: 30px;
+  }
+
+  .details-content {
+    gap: 16px;
+    margin-bottom: 35px;
+  }
+
+  .details-info {
+    padding: 20px;
+  }
+
+  .details-info h2 {
+    font-size: 20px;
+  }
+
+  .tourist-section {
+    margin-top: 30px;
+  }
+
+  .tourist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tourist-card-content {
+    padding: 18px;
+  }
+
+  .tourist-description {
+    min-height: auto;
+  }
+
+  .tourist-section-heading h2 {
+    font-size: 22px;
+  }
+
+  .details-flag {
+    min-height: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .country-details,
+  .tourist-card,
+  .tourist-image img {
+    animation: none;
+    transition: none;
+  }
+}
+/* ===== WORLD EXPLORER HOVER EFFECTS ===== */
+
+.country-card,
+.tourist-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.country-card:hover,
+.tourist-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 45px rgba(59, 130, 246, 0.25);
+  border-color: #38bdf8;
+}
+
+/* Country flag hover zoom */
+
+.flag-wrap {
+  overflow: hidden;
+}
+
+.flag-wrap img {
+  transition: transform 0.5s ease;
+}
+
+.country-card:hover .flag-wrap img {
+  transform: scale(1.08);
+}
+
+/* Tourist place image */
+
+.tourist-image {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+}
+
+.tourist-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.tourist-card:hover .tourist-image img {
+  transform: scale(1.12);
+}
+
+/* Colourful tourist card */
+
+.tourist-card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+/* Smooth button animation */
+
+.primary-button,
+.secondary-button {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .country-card,
+  .tourist-card,
+  .flag-wrap img,
+  .tourist-image img,
+  .primary-button,
+  .secondary-button {
+    transition: none;
+  }
+}
+/* =========================================
+   INDIA PREMIUM DESIGN
+========================================= */
+
+.india-country-card {
+  position: relative;
+  border: 2px solid transparent;
+
+  background:
+    linear-gradient(
+      var(--surface),
+      var(--surface)
+    ) padding-box,
+    linear-gradient(
+      135deg,
+      #ff9933,
+      #ffffff,
+      #138808
+    ) border-box;
+
+  box-shadow: 0 8px 30px rgba(255, 153, 51, 0.12);
+}
+
+.india-country-card:hover {
+  transform: translateY(-10px);
+  box-shadow:
+    0 15px 35px rgba(255, 153, 51, 0.2),
+    0 15px 35px rgba(19, 136, 8, 0.12);
+}
+
+/* National Emblem */
+
+.india-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 24px 18px;
+  margin-top: 22px;
+
+  border: 1px solid var(--line);
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 153, 51, 0.10),
+      rgba(255, 255, 255, 0.04),
+      rgba(19, 136, 8, 0.10)
+    );
+
+  text-align: center;
+}
+
+/* Emblem Image */
+
+.india-emblem-image {
+  width: 120px;
+  height: 135px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.india-emblem-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Satyameva Jayate */
+
+.india-emblem-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.india-emblem-text strong {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+.india-emblem-text span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Compact Version for Home Card */
+
+.india-emblem-compact {
+  margin-top: 14px;
+  padding: 14px;
+  gap: 8px;
+}
+
+.india-emblem-compact .india-emblem-image {
+  width: 75px;
+  height: 90px;
+}
+
+.india-emblem-compact .india-emblem-text strong {
+  font-size: 18px;
+}
+
+.india-emblem-compact .india-emblem-text span {
+  font-size: 10px;
+}
+
+/* Explore India Header */
+
+.india-details-header {
+  padding: 30px;
+  border-radius: 20px;
+
+  border: 2px solid transparent;
+
+  background:
+    linear-gradient(
+      var(--surface),
+      var(--surface)
+    ) padding-box,
+    linear-gradient(
+      120deg,
+      #ff9933,
+      #ffffff,
+      #138808
+    ) border-box;
+}
+
+.india-details-header h1 {
+  font-size: clamp(36px, 5vw, 54px);
+}
+
+.india-details-header .india-emblem {
+  max-width: 360px;
+  margin: 25px auto 0;
+}
+
+/* Responsive */
+
+@media (max-width: 620px) {
+  .india-details-header {
+    padding: 20px;
+  }
+
+  .india-emblem-image {
+    width: 95px;
+    height: 110px;
+  }
+
+  .india-emblem-text strong {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .india-country-card {
+    transition: none;
+  }
+}
+/* =====================================
+   INDIA CARD - ORIGINAL COMPACT DESIGN
+===================================== */
+
+/* Restore original country card styling */
+.india-country-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+/* Original hover effect */
+.india-country-card:hover {
+  transform: translateY(-3px);
+  border-color: #536ea7;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Small Satyameva Jayate */
+.india-motto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  width: fit-content;
+  margin: 5px auto;
+  padding: 3px 9px;
+
+  border-radius: 6px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 153, 51, 0.12),
+    rgba(255, 255, 255, 0.04),
+    rgba(19, 136, 8, 0.12)
+  );
+}
+
+.india-motto strong {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.india-motto-chakra {
+  font-size: 10px;
+  color: #4169e1;
+}
+
+/* Hide old large emblem */
+.india-country-card .india-emblem {
+  display: none;
+}
+
+/* Keep original flag size */
+.india-country-card .flag-wrap {
+  height: 155px;
+}
+
+@media (max-width: 620px) {
+  .india-country-card .flag-wrap {
+    height: 190px;
+  }
+}
+/* INDIA CARD - ORIGINAL COMPACT DESIGN */
+
+.india-country-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.india-country-card:hover {
+  transform: translateY(-3px);
+  border-color: #536ea7;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Small Satyameva Jayate */
+
+.india-motto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  width: fit-content;
+  margin: 4px auto;
+  padding: 3px 8px;
+
+  border-radius: 6px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 153, 51, 0.12),
+    rgba(255, 255, 255, 0.04),
+    rgba(19, 136, 8, 0.12)
+  );
+}
+
+.india-motto strong {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.india-motto-chakra {
+  font-size: 10px;
+  color: #4169e1;
+}
+
+/* Original flag dimensions */
+
+.india-country-card .flag-wrap {
+  height: 155px;
+}
+
+@media (max-width: 620px) {
+  .india-country-card .flag-wrap {
+    height: 190px;
+  }
+}
+/* Compact Satyameva Jayate */
+
+.country-info .india-motto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  width: fit-content;
+  margin: 4px auto;
+  padding: 3px 8px;
+
+  border-radius: 6px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 153, 51, 0.12),
+    rgba(255, 255, 255, 0.04),
+    rgba(19, 136, 8, 0.12)
+  );
+}
+
+.country-info .india-motto strong {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.country-info .india-motto-chakra {
+  font-size: 10px;
+  color: #4169e1;
+}
+/* INDIA DETAILS HEADER */
+
+.india-details-header {
+  padding: 24px !important;
+}
+
+/* SMALL NATIONAL EMBLEM */
+
+.india-emblem-compact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 110px;
+  height: auto;
+
+  margin: 12px auto 0;
+  padding: 8px;
+
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* EMBLEM IMAGE */
+
+.india-emblem-image {
+  display: block;
+  width: auto;
+  height: 65px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* SATYAMEVA JAYATE TEXT */
+
+.india-emblem-compact strong {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  color: inherit;
+}
+/* Small India emblem */
+
+.india-emblem-compact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 110px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 8px !important;
+  margin: 12px auto 0 !important;
+}
+
+.india-emblem-image {
+  display: block;
+  width: 65px !important;
+  height: 65px !important;
+  object-fit: contain;
+}
+
+.india-emblem-compact strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px !important;
+  text-align: center;
+}
+/* =====================================
+   INDIA CARD - COMPACT MOTTO
+   ===================================== */
+
+.country-card .country-info {
+  position: relative;
+}
+
+/* Motto badge only on India card */
+
+.country-card .india-motto {
+  position: absolute !important;
+  top: 7px;
+  right: 10px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto !important;
+  height: auto !important;
+
+  margin: 0 !important;
+  padding: 3px 7px !important;
+
+  border-radius: 5px;
+
+  background: rgba(255, 153, 51, 0.12);
+  border: 1px solid rgba(255, 153, 51, 0.3);
+
+  z-index: 2;
+}
+
+.country-card .india-motto strong {
+  font-size: 10px !important;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: inherit;
+}
+/* INDIA DETAILS PAGE - EMBLEM SIZE FIX */
+
+.india-emblem-compact {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 120px !important;
+  max-width: 100% !important;
+  height: auto !important;
+
+  margin: 12px auto !important;
+  padding: 10px !important;
+
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+
+  border-radius: 10px !important;
+}
+
+.india-emblem-compact .india-emblem-image {
+  display: block !important;
+
+  width: 85px !important;
+  max-width: 100% !important;
+  height: 85px !important;
+
+  object-fit: contain !important;
+}
+
+.india-emblem-compact strong {
+  font-size: 12px !important;
+  text-align: center !important;
+  margin-top: 6px !important;
+}
+/* INDIA DETAILS - FINAL EMBLEM FIX */
+
+.india-details-header .india-emblem-compact {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 120px !important;
+  max-width: 100% !important;
+  height: auto !important;
+
+  margin: 12px auto 0 !important;
+  padding: 8px !important;
+
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+
+  border-radius: 10px !important;
+}
+
+.india-details-header .india-emblem-image {
+  display: block !important;
+
+  width: 85px !important;
+  max-width: 100% !important;
+  height: 85px !important;
+
+  object-fit: contain !important;
+}
+
+.india-details-header .india-emblem-compact strong {
+  display: block !important;
+  margin-top: 5px !important;
+
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+}
+/* =========================================
+   INDIA DETAILS PAGE - CLEAN DESIGN
+   NO NATIONAL EMBLEM
+========================================= */
+
+.india-details-header {
+  padding: 24px !important;
+  border-radius: 18px;
+}
+
+/* Hide any old emblem elements */
+
+.india-details-header .india-emblem,
+.india-details-header .india-emblem-compact,
+.india-details-header .india-emblem-image,
+.india-details-header .india-emblem-text {
+  display: none !important;
+}
+
+/* Keep India header text aligned */
+
+.india-details-header h1 {
+  margin-bottom: 10px;
+}
+
+.india-details-header p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 620px) {
+  .india-details-header {
+    padding: 20px !important;
+  }
+}
+/* =====================================
+   COUNTRY DETAILS - BALANCED LAYOUT
+===================================== */
+
+.country-details .details-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+/* Flag Card */
+
+.country-details .details-flag {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 340px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Flag Image */
+
+.country-details .details-flag img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Country Information Card */
+
+.country-details .details-info {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  padding: 22px;
+  align-self: start;
+}
+
+/* Information Heading */
+
+.country-details .details-info h2 {
+  font-size: 22px;
+  margin: 0 0 18px;
+}
+
+/* Information Rows */
+
+.country-details .details-info p {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.country-details .details-info p svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 850px) {
+  .country-details .details-content {
+    grid-template-columns: 1fr;
+  }
+
+  .country-details .details-flag {
+    min-height: 240px;
+  }
+
+  .country-details .details-flag img {
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .country-details .details-flag {
+    min-height: 200px;
+    padding: 14px;
+  }
+
+  .country-details .details-flag img {
+    max-height: 250px;
+  }
+
+  .country-details .details-info {
+    padding: 18px;
+  }
+}
+/* COUNTRY DETAILS - REDUCE GAP */
+
+.country-details .details-content {
+  gap: 10px !important;
+  margin-top: 16px !important;
+}
+
+.country-details .details-flag {
+  padding: 10px !important;
+}
+
+.country-details .details-flag img {
+  width: 100% !important;
+  max-height: 400px !important;
+  object-fit: contain;
+}
+
+/* MOBILE */
+@media (max-width: 850px) {
+  .country-details .details-content {
+    gap: 12px !important;
+  }
+}
+/* =====================================
+   COUNTRY DETAILS - FINAL ALIGNMENT FIX
+===================================== */
+
+/* Both cards start at the same height */
+.country-details .details-content {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 12px !important;
+  align-items: start !important;
+  margin-top: 20px !important;
+}
+
+/* Flag Card */
+.country-details .details-flag {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 16px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  box-sizing: border-box !important;
+}
+
+/* Tiranga */
+.country-details .details-flag img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 420px !important;
+  object-fit: contain !important;
+}
+
+/* Country Information Card */
+.country-details .details-info {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 20px !important;
+
+  box-sizing: border-box !important;
+  align-self: start !important;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+  .country-details .details-content {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .country-details .details-flag {
+    height: auto !important;
+    min-height: 240px !important;
+  }
+}
